@@ -472,6 +472,16 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
 .cv-info b{color:var(--gold2)}
 .pst{display:none}
 .deckbox .dice{display:none}
+
+.stepn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold2);color:#1a1208;font-size:14px;margin-right:8px;vertical-align:2px;font-family:var(--f-num)}
+.maps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mapb{background:none;border:1px solid var(--line);border-radius:4px;padding:0;overflow:hidden;color:var(--vellum);position:relative}
+.mapb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.75) brightness(.7)}
+.mapb span{position:absolute;left:0;right:0;bottom:0;padding:10px 4px 3px;font-size:11px;background:linear-gradient(transparent,rgba(5,7,14,.95));line-height:1.2;text-align:left;white-space:nowrap;overflow:hidden}
+.mapb span i{font-style:normal;font-size:10px;margin-left:4px;padding:0 4px;border-radius:3px;background:var(--gold2);color:#1a1208}
+.mapb[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 0 16px rgba(243,220,156,.4)}
+.mapb[aria-pressed="true"] img{filter:none}
+@media (max-width:520px){.maps{grid-template-columns:repeat(3,1fr)}}
 </style>
 
 <div id="bgmap"></div><div id="bgveil"></div><canvas id="stars"></canvas>
@@ -485,9 +495,12 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
     </div>
     <div class="menu-grid">
       <div class="tome">
-        <h2>選擇對手<small>十座漂浮棋盤，十位喚靈師</small></h2>
+        <h2><span class="stepn">1</span>選擇對手<small>十位喚靈師，各有不同牌組</small></h2>
         <div class="foes" id="foes"></div>
         <div class="foe-info" id="foeInfo"></div>
+        <h2 style="margin-top:16px"><span class="stepn">2</span>選擇場地<small>十座漂浮棋盤，地形與機關各不相同</small></h2>
+        <div class="maps" id="maps"></div>
+        <div class="foe-info" id="mapInfo"></div>
       </div>
       <div class="tome" style="display:flex;flex-direction:column;gap:14px">
         <div>
@@ -4321,21 +4334,29 @@ document.addEventListener('keydown', () => BGM.unlock(), true);
 const bgmLabel = () => BGM.on ? '音樂 開' : '音樂 關';
 
 /* ================= menu ================= */
-const setup = { foe: 1, book: 'all', target: 2000 };
+const setup = { foe: 1, map: 1, book: 'all', target: 2000 };
 function renderMenu() {
   BGM.play(0); $('btnBgmMenu').textContent = bgmLabel();
-  const sv = readSave(), bc = $('btnContinue'); bc.hidden = !sv; if (sv) bc.textContent = `繼續上次（第 ${sv.ch} 章・第 ${sv.round} 回合）`;
+  const sv = readSave(), bc = $('btnContinue'); bc.hidden = !sv; if (sv) bc.textContent = `繼續上次（${CHAPTERS[sv.ch - 1].name}・第 ${sv.round} 回合）`;
   const foes = $('foes'); foes.innerHTML = '';
   CHAPTERS.forEach(ch => {
     const b = document.createElement('button'); b.className = 'foe'; b.setAttribute('aria-pressed', ch.id === setup.foe);
     const short = ch.boss.replace(/（.*/, '');
-    b.innerHTML = `<img src="${img('char' + String(ch.id).padStart(2, '0'))}" alt=""><span><b>${short}</b>${ch.name}</span>`;
-    b.onclick = () => { setup.foe = ch.id; SFX.click(); renderMenu(); };
+    b.innerHTML = `<img src="${img('char' + String(ch.id).padStart(2, '0'))}" alt=""><span><b>${short}</b>${ch.style}</span>`;
+    b.onclick = () => { setup.foe = ch.id; setup.map = ch.id; SFX.click(); renderMenu(); };
     foes.appendChild(b);
   });
-  const ch = CHAPTERS[setup.foe - 1];
-  $('foeInfo').innerHTML = `<b style="font-family:var(--f-display);color:var(--gold2)">第 ${ch.id} 章・${ch.name}</b>　${ch.boss}<br><span style="color:var(--mute)">牌組傾向：${ch.style}</span><br><span class="q">${ch.open}</span>`;
-  $('bgmap').style.backgroundImage = `url(${img('map' + String(ch.id).padStart(2, '0'))})`;
+  const ch = CHAPTERS[setup.foe - 1], mp = CHAPTERS[setup.map - 1];
+  $('foeInfo').innerHTML = `<b style="font-family:var(--f-display);color:var(--gold2)">${ch.boss}</b><br><span style="color:var(--mute)">牌組傾向：${ch.style}</span><br><span class="q">${ch.open}</span>`;
+  const maps = $('maps'); maps.innerHTML = '';
+  CHAPTERS.forEach(m => {
+    const b = document.createElement('button'); b.className = 'mapb'; b.setAttribute('aria-pressed', m.id === setup.map);
+    b.innerHTML = `<img src="${img('map' + String(m.id).padStart(2, '0'))}" alt=""><span>${m.id}・${m.name}${m.id === setup.foe ? '<i>主場</i>' : ''}</span>`;
+    b.onclick = () => { setup.map = m.id; SFX.click(); renderMenu(); };
+    maps.appendChild(b);
+  });
+  $('mapInfo').innerHTML = `<b style="font-family:var(--f-display);color:var(--gold2)">第 ${mp.id} 章・${mp.name}</b>　<span style="color:var(--mute)">${mp.mech}</span>`;
+  $('bgmap').style.backgroundImage = `url(${img('map' + String(mp.id).padStart(2, '0'))})`;
   const bk = $('books'); bk.innerHTML = '';
   BOOKS.forEach(B => {
     const b = document.createElement('button'); b.className = 'book'; b.setAttribute('aria-pressed', B.id === setup.book);
@@ -4457,19 +4478,19 @@ function buildBoard(ch) {
 let G_DECO = null;
 
 function newGame(save) {
-  if (save) { setup.foe = save.ch; setup.target = save.target; if (save.book) setup.book = save.book; }
-  const ch = CHAPTERS[setup.foe - 1];
+  if (save) { setup.map = save.ch; setup.foe = save.foe || save.ch; setup.target = save.target; if (save.book) setup.book = save.book; }
+  const ch = CHAPTERS[setup.map - 1], foe = CHAPTERS[setup.foe - 1];
   const book = BOOKS.find(b => b.id === setup.book);
   G = {
     ch, target: setup.target, tiles: buildBoard(ch), cur: 0, round: 1, over: false,
     players: [
       { id: 0, name: '艾倫（你）', portrait: 'char01', gold: 300, deck: buildDeck(book.pref), hand: [], grave: [], pos: 0, prev: null, gates: new Set(), laps: 0, ai: false },
-      { id: 1, name: ch.boss.replace(/（.*/, ''), portrait: 'char' + String(ch.id).padStart(2, '0'), gold: 300, deck: buildDeck(ch.pref), hand: [], grave: [], pos: 0, prev: null, gates: new Set(), laps: 0, ai: true }
+      { id: 1, name: foe.boss.replace(/（.*/, ''), portrait: 'char' + String(foe.id).padStart(2, '0'), gold: 300, deck: buildDeck(foe.pref), hand: [], grave: [], pos: 0, prev: null, gates: new Set(), laps: 0, ai: true }
     ],
     ui: null, sel: null, inspect: null, turn: { spell: false, cmd: false, buff: 0 }, cam: 'follow', camOn: 0, tilt: 56, rot: 225
   };
   const c0 = G.tiles.find(t => t.kind === 'castle').i; G.players.forEach(p => p.pos = c0);
-  if (ch.id === 1) G.players[1].name = '見習幻影';
+  G.foe = foe; if (foe.id === 1) G.players[1].name = '見習幻影';
   G.maxRounds = ROUNDS_FOR(G.target);
   if (save) { G.round = save.round; G.maxRounds = save.maxRounds || G.maxRounds; G.resume = true;
     save.tiles.forEach(([e, o, c, hp, l], i) => { if (G.tiles[i]) Object.assign(G.tiles[i], { elem: e, owner: o, card: c, hp, level: l }); });
@@ -4478,8 +4499,8 @@ function newGame(save) {
   $('log').innerHTML = '';
   $('menu').hidden = true; $('game').hidden = false;
   buildBoardDom(); fitBoard(); renderAll(); BGM.play(ch.id); $('btnBgm').textContent = bgmLabel();
-  log(`<em>第 ${ch.id} 章・${ch.name}</em>　對手：${ch.boss}`);
-  if (save) log(`已讀取存檔：第 ${G.round} 回合`); else { log(ch.open); setTimeout(() => say(null, ch.open), 600); }
+  log(`<em>第 ${ch.id} 章・${ch.name}</em>　對手：${foe.boss}`);
+  if (save) log(`已讀取存檔：第 ${G.round} 回合`); else { log(foe.open); setTimeout(() => say(null, foe.open), 600); }
   setTimeout(() => gameLoop(), 300);
 }
 
@@ -5921,7 +5942,7 @@ async function aiEnemyLand(p, t, fee) {
 
 /* ================= save / load ================= */
 const SAVE_KEY = 'codexcept_save_v1';
-function snapshot() { return { v: 1, ch: G.ch.id, target: G.target, maxRounds: G.maxRounds, round: G.round, book: setup.book, at: Date.now(),
+function snapshot() { return { v: 1, ch: G.ch.id, foe: G.foe ? G.foe.id : G.ch.id, target: G.target, maxRounds: G.maxRounds, round: G.round, book: setup.book, at: Date.now(),
   tiles: G.tiles.map(t => [t.elem, t.owner, t.card, t.hp, t.level]),
   players: G.players.map(p => ({ gold: p.gold, deck: p.deck, hand: p.hand, grave: p.grave, pos: p.pos, prev: p.prev, gates: [...p.gates], laps: p.laps })) }; }
 function writeSave(str) { try { localStorage.setItem(SAVE_KEY, str); return true; } catch (e) { return false; } }
@@ -5939,7 +5960,7 @@ async function victory(p) {
   G.over = true; clearSave(); const ch = G.ch; const youWin = p.id === 0;
   youWin ? SFX.win() : SFX.lose();
   modal(`<img class="end-portrait" src="${img(G.players[1].portrait)}" alt=""><h3 style="text-align:center">${youWin ? '勝利！星典殘頁亮起了新的一行' : `${p.name} 獲勝`}</h3>
-    <p style="text-align:center;color:var(--mute)">${youWin ? ch.win : '再整理一次星典，重新挑戰吧。'}</p>
+    <p style="text-align:center;color:var(--mute)">${youWin ? (G.foe || ch).win : '再整理一次星典，重新挑戰吧。'}</p>
     <p style="text-align:center">你的總魔力 <b class="num">${totalMagic(G.players[0])}</b>　對手 <b class="num">${totalMagic(G.players[1])}</b></p>
     <div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn primary" onclick="closeModal();newGame()">再戰一局</button><button class="btn" onclick="closeModal();toMenu()">回到選單</button></div>`);
 }
