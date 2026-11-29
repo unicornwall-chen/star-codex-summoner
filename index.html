@@ -336,7 +336,7 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
 @keyframes cfg{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.4);opacity:0}}
 /* ===== larger, easier-to-read UI ===== */
 .table{grid-template-columns:1fr 340px}
-.bottom{grid-template-columns:400px 1fr 170px}
+.bottom{grid-template-columns:480px 1fr 110px}
 .card{width:134px;margin:0 -10px}
 .hand{min-height:206px}
 .cmd{min-height:150px}
@@ -427,6 +427,15 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
   .plate .g{font-size:15px!important}
   .plate .gates{gap:2px}.plate .gates i{width:9px;height:9px;font-size:0}
   .plate .bar{display:none!important}
+  .plate>div{flex-direction:column!important;align-items:stretch!important;gap:1px!important}
+  .pst{display:block!important;font-size:9.5px;color:#cfe0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}.pst b{color:var(--gold2);font-weight:700}
+  .bottom{position:relative;grid-template-columns:1fr!important;grid-template-areas:"cmd" "hand"!important;padding-top:4px!important}
+  .deckbox{position:absolute;right:10px;top:0;transform:translateY(-100%);background:rgba(6,10,30,.75);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:2px 8px;pointer-events:none}
+  .decktxt{font-size:11px!important;line-height:1.3;text-align:center}
+  .cmd{padding:6px 10px!important;gap:3px!important;max-height:30vh!important;min-height:0!important}
+  .cmd .ct{font-size:15px!important}.cmd .cx{font-size:13px!important;line-height:1.5!important}
+  .cmd .cb{margin-top:3px!important}.cmd .cb .btn{padding:6px 12px 6px 22px!important;font-size:14px!important}
+  .cv-card{width:min(300px,80vw)!important}
   .mid .rd{font-size:10px!important;line-height:1}
   .mid .icons #btnMenu{font-size:12px!important;padding:3px 8px!important}
   #cv{background:rgba(4,6,16,.96);align-items:flex-start}.cv-wrap{flex-direction:column;align-items:stretch}.cv-card{width:min(190px,48vw);align-self:center}.cv-btns{position:sticky;bottom:-14px;background:rgba(4,6,16,.97);padding:10px 0 14px;margin-bottom:-14px}.cv-side{min-width:0;max-width:none;width:100%}.cv-fn{font-size:15px}.cv-side h3{font-size:21px}.cv-wrap{gap:12px}
@@ -440,6 +449,7 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
 .d3 .f{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf4,#e8dcb8);border:3px solid #d8b46a;border-radius:18px;box-shadow:inset 0 0 22px rgba(170,130,50,.4);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:15%;backface-visibility:hidden}
 .d3 .f i{width:62%;aspect-ratio:1;border-radius:50%;place-self:center;visibility:hidden;background:radial-gradient(circle at 35% 30%,#7c8cff,#1c2680 70%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
 .d3 .f i.on{visibility:visible}
+.d3 .f.top{border-color:#ffcf4a;box-shadow:inset 0 0 22px rgba(255,200,60,.55),0 0 26px rgba(255,210,90,.9)}
 .d3 .f1 i.on{width:88%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#a8122a 70%)}
 @keyframes dthrow{0%{transform:translate(-38vw,34vh) scale(.45) rotate(-40deg)}55%{transform:translate(0,-46px) scale(1.15) rotate(8deg)}75%{transform:translate(0,0) scale(1)}87%{transform:translateY(-14px)}100%{transform:none}}
 .d3who{font-size:16px;color:#cfe0ff;letter-spacing:.2em;text-shadow:0 2px 6px #000}.d3who.ai{color:var(--p2)}
@@ -448,6 +458,20 @@ button:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-
 .d3sum b{font-size:84px;color:var(--gold2);text-shadow:0 0 22px rgba(243,220,156,.8),0 4px 0 #6a4a10}
 .d3sum small{font-size:18px;color:#fff;margin-top:6px}
 @media (max-width:820px){.d3{--s:86px;--h:43px}.d3row{gap:26px}.d3sum b{font-size:64px}}
+
+/* v8.2 card view: bigger card, designed story back, swipe to flip */
+.cv-card{width:min(400px,82vw,calc((100vh - 70px)*5/7));touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.cv-card:active{cursor:grabbing}
+.cv-inner{transition:none}
+.cv-face img{pointer-events:none}
+.cv-back{background:#1a1410 center/cover no-repeat;color:#f6ead0;padding:23% 13% 12%;gap:10px}
+.cv-back h4{border:none;color:#ffe3a3;font-size:clamp(17px,2.4vw,22px);text-shadow:0 2px 6px #000,0 0 14px rgba(255,190,90,.45);padding:0}
+.cv-back .tx{font-size:clamp(13.5px,1.7vw,16px);line-height:1.95;text-align:center;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);background:rgba(10,8,20,.28);border-radius:8px;padding:6px 4px}
+.cv-back .ft{font-size:11px;text-align:center;opacity:.75;letter-spacing:.15em}
+.cv-card{position:relative;margin-bottom:30px}.cv-hint{position:absolute;left:-20px;right:-20px;bottom:-28px;text-align:center;font-size:13px;color:#cfe0ff;opacity:.85}
+.cv-info b{color:var(--gold2)}
+.pst{display:none}
+.deckbox .dice{display:none}
 </style>
 
 <div id="bgmap"></div><div id="bgveil"></div><canvas id="stars"></canvas>
@@ -5217,6 +5241,7 @@ function renderHUD() {
       <div class="nm">${p.name}</div>
       <div class="row"><span class="pg">魔力 <span class="g num">${p.gold}</span>G</span><span class="ptm">總魔力 <span class="num">${tm}</span></span><span class="pl">領地 ${lands}</span><span class="ph">手牌 ${p.hand.length}</span>
       <span class="gates">${GATE_NAMES.slice(0, G_GATES).map(g => `<i class="${p.gates.has(g) ? 'on' : ''}"><span>${g}</span></i>`).join('')}</span></div>
+      <div class="pst">領地 <b>${lands}</b> 塊・地價 <b>${tm - p.gold}</b>G</div>
       <div class="bar"><i style="width:${Math.min(100, tm / G.target * 100)}%"></i></div></div>`;
   });
   $('round').textContent = `ROUND ${G.round} / ${G.maxRounds}`;
@@ -5325,29 +5350,42 @@ function closeCardView() { const el = $('cv'); if (el) el.hidden = true; }
 function openCardView(i) {
   const pl = G.players[0], id = pl.hand[i], c = CM[id], u = G.ui; if (!c) return;
   const usable = !!(u && u.cardFilter && cardUsable(id));
-  const info = usable && u.cardInfo ? u.cardInfo(c, i) : '';
   let why = '';
   if (!usable) why = c.cost > pl.gold ? `魔力不夠：需要 ${c.cost}G，你現在有 ${pl.gold}G。` : (u && u.cardFilter ? '現在不是用這張牌的時機。' : '等輪到你行動時才能出牌。');
+  cardView(id, { usable, why, info: usable && u.cardInfo ? u.cardInfo(c, i) : '', label: usable && u.cardLabel ? u.cardLabel(c) : '使用 ' + c.name, onUse: () => { G.sel = i; resolveUI({ card: i }); } });
+}
+function cardView(id, o) {
+  const c = CM[id]; if (!c) return;
   let el = $('cv'); if (!el) { el = document.createElement('div'); el.id = 'cv'; document.body.appendChild(el); el.addEventListener('click', e => { if (e.target.id === 'cv') closeCardView(); }); }
   const kws = (c.kw || []).filter(k => KW_EXPLAIN[k]).map(k => `<li><b>【${k}】</b>${KW_EXPLAIN[k]}</li>`).join('');
+  const sb = 'sb_' + (c.type === 'creature' && c.elem !== 'neutral' ? c.elem : 'neutral');
   el.innerHTML = `<div class="cv-wrap">
-    <div class="cv-card" id="cvCard" role="button" tabindex="0" aria-label="點一下翻面">
-      <div class="cv-inner"><div class="cv-face cv-front"><img src="${img(id)}" alt="${c.name}"></div>
-      <div class="cv-face cv-back"><h4>${c.name}的故事</h4><div class="tx">${c.lore || '這張卡的故事還沒被寫下來。'}</div><div class="hint">點一下翻回正面</div></div></div></div>
+    <div class="cv-card" id="cvCard" role="button" tabindex="0" aria-label="左右滑動或點一下翻面">
+      <div class="cv-inner" id="cvInner"><div class="cv-face cv-front"><img src="${img(id)}" alt="${c.name}" draggable="false"></div>
+      <div class="cv-face cv-back" style="background-image:url('${img(sb)}')"><h4>星典殘頁・${c.name}</h4><div class="tx">${c.lore || '這張卡的故事還沒被寫下來。'}</div><div class="ft">${id}</div></div></div>
+      <div class="cv-hint">↔ 左右滑動卡片翻面看故事</div></div>
     <div class="cv-side">
       <div><span class="cv-tag">${TYPE_TXT(c)}</span><span class="cv-tag">${c.cost}G</span></div>
       <h3>${c.name}</h3>
       ${c.type === 'creature' ? `<div class="cv-stats"><span>攻擊 ST <b class="num">${c.st}</b></span><span>生命 HP <b class="num">${c.hp}</b></span></div>` : ''}
       <div class="cv-fn"><div class="lbl">怎麼用</div>${howToUse(c)}<div class="lbl" style="margin-top:8px">效果</div>${c.desc}${kws ? `<ul>${kws}</ul>` : ''}</div>
-      ${info ? `<div class="cv-info">${info}</div>` : ''}
-      ${!usable ? `<div class="cv-why">${why}</div>` : ''}
-      <div class="cv-btns">${usable ? `<button class="btn primary" id="cvUse">${u.cardLabel ? u.cardLabel(c) : '使用 ' + c.name}</button>` : ''}<button class="btn" id="cvFlip">翻面看故事</button><button class="btn" id="cvClose">${usable ? '先不要' : '關閉'}</button></div>
+      ${o.info ? `<div class="cv-info">${o.info}</div>` : ''}
+      ${!o.usable && o.why ? `<div class="cv-why">${o.why}</div>` : ''}
+      <div class="cv-btns">${o.usable ? `<button class="btn primary" id="cvUse">${o.label}</button>` : ''}<button class="btn" id="cvClose">${o.usable ? '先不要' : '關閉'}</button></div>
     </div></div>`;
   el.hidden = false;
-  const flip = () => { const cd = $('cvCard'); cd.classList.toggle('flip'); $('cvFlip').textContent = cd.classList.contains('flip') ? '看正面' : '翻面看故事'; SFX.click(); };
-  $('cvCard').onclick = flip; $('cvCard').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } }; $('cvFlip').onclick = flip;
-  $('cvClose').onclick = () => { SFX.click(); closeCardView(); };
-  if (usable) $('cvUse').onclick = () => { SFX.click(); closeCardView(); G.sel = i; resolveUI({ card: i }); };
+  // drag / swipe to spin the card; a tap flips it
+  const card = $('cvCard'), inner = $('cvInner'); let ang = 0, sx = 0, base = 0, drag = false, moved = 0;
+  const setA = (a, anim) => { inner.style.transition = anim ? 'transform .45s cubic-bezier(.2,.8,.3,1.1)' : 'none'; inner.style.transform = `rotateY(${a}deg)`; ang = a; };
+  const snap = () => { const t = Math.round(ang / 180) * 180; if (Math.round(t / 180) % 2 !== Math.round(base / 180) % 2) SFX.click(); setA(t, true); };
+  card.addEventListener('pointerdown', e => { drag = true; sx = e.clientX; base = ang; moved = 0; try { card.setPointerCapture(e.pointerId); } catch (_) {} });
+  card.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); setA(base + dx * .75, false); });
+  const end = () => { if (!drag) return; drag = false; if (moved < 6) setA(base + 180, true), SFX.click(); else snap(); };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+  card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setA(ang + (e.key === 'ArrowLeft' ? -180 : 180), true); SFX.click(); } };
+  const close = () => { SFX.click(); closeCardView(); if (o.onClose) o.onClose(); };
+  $('cvClose').onclick = close;
+  if (o.usable) $('cvUse').onclick = () => { SFX.click(); closeCardView(); o.onUse && o.onUse(); };
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCardView(); });
 
@@ -5362,9 +5400,10 @@ async function dice3d(vals, total, p) {
   el.innerHTML = `<div class="d3row">${vals.map((v, i) => `<div class="d3" style="animation-delay:${i * .08}s"><div class="cube" id="cube${i}">${[1, 2, 3, 4, 5, 6].map(face).join('')}</div></div>`).join('')}</div>
     <div class="d3who ${p && p.ai ? 'ai' : ''}">${p ? (p.ai ? p.name + ' 擲骰' : '你擲出了') : ''}</div><div class="d3sum" id="d3sum"></div>`;
   el.classList.remove('out'); el.hidden = false;
-  vals.forEach((v, i) => { const c = $('cube' + i); c.style.transition = 'none'; c.style.transform = `rotateX(0deg) rotateY(0deg) rotateX(${rnd(360)}deg) rotateY(${rnd(360)}deg)`; });
+  vals.forEach((v, i) => $('cube' + i).querySelector('.f' + v).classList.add('top'));
+  vals.forEach((v, i) => { const c = $('cube' + i); c.style.transition = 'none'; c.style.transform = `rotateX(0deg) rotateY(0deg) rotateX(0deg) rotateX(${rnd(360)}deg) rotateY(${rnd(360)}deg)`; });
   void el.offsetWidth;
-  vals.forEach((v, i) => { const c = $('cube' + i), [rx, ry] = FACE_ROT[v]; c.style.transition = ''; c.style.transform = `rotateX(-16deg) rotateY(${i ? -20 : 20}deg) rotateX(${rx + 720 + 360 * i}deg) rotateY(${ry + 1080}deg)`; });
+  vals.forEach((v, i) => { const c = $('cube' + i), [rx, ry] = FACE_ROT[v]; c.style.transition = ''; c.style.transform = `rotateX(-56deg) rotateY(${i ? -18 : 18}deg) rotateX(90deg) rotateX(${rx + 720 + 360 * i}deg) rotateY(${ry + 1080}deg)`; });
   for (let k = 0; k < 7; k++) setTimeout(() => SFX.step(), 90 + k * 140);
   await sleep(1350);
   const sum = $('d3sum'); sum.innerHTML = `<b class="num">${total}</b><small>${vals.length > 1 || G.turn.plus ? vals.join(' + ') + (G.turn.plus ? ' + ' + G.turn.plus : '') : '步'}</small>`; sum.classList.add('show'); SFX.coin();
@@ -5733,7 +5772,10 @@ async function chooseBattleCard(p, B, role) {
       const id = o.item || o.support; const b = document.createElement('button');
       b.innerHTML = `<img src="${img(id)}" alt="${CM[id].name}">`; b.title = `${CM[id].name}：${CM[id].desc}${o.support ? '（援護）' : ''}`;
       b.onmouseenter = () => { const tmp = role === 'a' ? simulate({ ...B.atk, ...o }, B.def, B.tile) : simulate(B.atk, { ...B.def, ...o }, B.tile); B.sim = tmp; paintBattle(B); };
-      b.onclick = () => { SFX.click(); res(o); };
+      b.onclick = () => { SFX.click();
+        const tmp = role === 'a' ? simulate({ ...B.atk, ...o }, B.def, B.tile) : simulate(B.atk, { ...B.def, ...o }, B.tile); B.sim = tmp; paintBattle(B);
+        const v = tmp && tmp.winner ? (role === 'a' ? VERD[tmp.winner] : ({ atk: '守護者被擊倒，失去領地', def: '擊倒侵略者', none: '守住領地' })[tmp.winner]) : '';
+        cardView(id, { usable: true, label: o.support ? '派牠援護' : '使用 ' + CM[id].name, info: v ? `用了這張牌，預測結果：<b>${v}</b>` : '', onUse: () => res(o) }); };
       tc.appendChild(b);
     });
     if (!opts.slice(1).length) tray.querySelector('.tt').textContent = '手牌中沒有能用的道具。';
